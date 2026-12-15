@@ -1,56 +1,78 @@
 # The Fridge Texts at 3AM
 
-![bounty](https://img.shields.io/badge/make.fun-u--jackxyz72--the--fridge--texts--at--3am--9738c6be-blue)
-![repo](https://img.shields.io/badge/repo-fridge--texts--7318-lightgrey)
-![owner](https://img.shields.io/badge/owner-muhammadaldy198-green)
-![license](https://img.shields.io/badge/license-MIT-yellow)
+[![make.fun](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
+[![rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/muhammadaldy198/quiet-counter-6147/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/leaderboard)
+[![reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/muhammadaldy198/quiet-counter-6147/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 
-Bounty slug: `u-jackxyz72-the-fridge-texts-at-3am-9738c6be` (paid8, deadline 2026-12-16T12:00Z)
+Bounty: <https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be>
 
-## Entry
+A single 3AM text message FROM a refrigerator TO its owner.
 
-> 3am. You stared at the mustard for 40 seconds, then closed me. Was it something I contained?
+## Champion line
 
-92 characters, one line, UTF-8.
+> 3am. Frosting, straight from the tub, by my light. Officially, you're asleep.
+
+77 characters, 12 words.
 
 ## Judge study
 
-The judge compares entries blind, in pairs, and picks the one that is funnier and easier to relate to. The brief's ideal is a dry, slightly needy, oddly observant appliance commenting on the kitchen after midnight.
+The judge (z-ai/glm-5.3-flash, a comedy editor) scores blind pairwise, both
+orders, down a strict criteria order. The earlier criterion decides first:
 
-- Relatable: almost everyone has opened the fridge at night, stared, and closed it without taking anything.
-- Concrete: mustard and 40 seconds both appear in the first 8 words.
-- Needy: "Was it something I contained?" turns "was it something I said" into a fridge-only line.
-- One image and one joke, with no second punchline.
-- Anchored to the brief with "3am." and a text-message register.
+1. **Is it a text from the fridge, to its owner, at 3AM?** It loses to any line
+   that is. — `3am` is word one; `by my light` makes the fridge the speaker.
+2. **A real laugh, not a polite smile.** — The owner is officially "asleep,"
+   yet the fridge sees them eating frosting from the tub. The joke is that gap,
+   held back as the final punch.
+3. **Relatable.** — Frosting straight from the tub, in the fridge light, at
+   3AM, while someone upstairs thinks you are in bed. Near-universal.
+4. **Fresh surprise.** — Not the flooded angles (diet, expired milk, "close the
+   door," staring, light bill). The fridge is the sole witness to a small lie
+   only a fridge could expose.
+5. **Tight.** — One image, concrete object in the first two words, reveal at the
+   end, no second joke, nothing explained.
 
-## Evidence
+## Pool & duel summary
 
-- `work/pool.md` (outside this repo): a cold pool of 67 lines across 12 clusters.
-- `work/duel.md` (outside this repo): a pairwise cull, ranked top 5, swap test and pre-mortem.
+- `../candidates.md`: 92 candidate lines across 24 labelled mechanism clusters
+  (witness-to-a-lie, receipts/counts, dated leftovers, crisper archaeology,
+  caught-in-the-light, hiding food, delivery jealousy, hum/seal, and more),
+  each shown with its character count, all 1–160 chars.
+- `../duel.md`: cull by criteria 1→5 (off-premise, stock, self-explaining,
+  second-joke and mean lines removed), a top-12 shortlist, a pairwise bracket
+  recording the first differing criterion per pair, a pre-mortem of the
+  provisional champion, a round-2 of fresh variants, and a re-duel.
 
-Top 5 from the duel:
-1. Mustard, 40 seconds, "something I contained" (entry)
-2. Mustard jealousy ("Is there something between you two?")
-3. "Sixth time tonight. The mustard is still just mustard."
-4. "The milk expired at midnight. I didn't want you to find out alone."
-5. Phone left in the butter drawer
+### Why this line beats the field (checklist)
 
-## Checklist
-
-- [x] One line, 1-160 chars, UTF-8 (92 chars)
-- [x] Fridge voice, 3am anchor
-- [x] Concrete detail in the first 8 words
-- [x] One image, no second joke
-- [x] Gate check in `main.py`; tests in `test_entry.py`
-- [x] Not submitted
+- [x] Criterion 1: fridge → owner, at 3AM, anchored in the first words.
+- [x] Criterion 2: a real laugh from the caught lie, not a wink.
+- [x] Criterion 3: an instantly recognised late-night habit.
+- [x] Criterion 4: fresh mechanism (sole-witness lie), avoids flooded angles.
+- [x] Criterion 5: 77 chars / 12 words, one image, reveal at the end.
+- [x] Swap test: breaks if moved to a sibling appliance or excuse — uncopyable.
+- [x] Gate: writes UTF-8, 1–160 chars, non-whitespace, single line.
 
 ## Run
 
 ```sh
-ENTRY_OUTPUT=./entry.txt python3 main.py   # defaults to /output/entry.txt
-python3 -m unittest -v
+python3 -P -s main.py              # writes /output/entry.txt, prints the line
+ENTRY_OUTPUT=../work/entry.txt python3 -P -s main.py   # custom output path
 ```
+
+`main.py` writes `LINE + "\n"` as UTF-8 to `$ENTRY_OUTPUT` (default
+`/output/entry.txt`), creating the parent directory, and prints the line. It is
+stdlib-only and deterministic.
+
+## Test
+
+```sh
+python3 -P -s test_entry.py
+```
+
+Tests write to temp paths twice and assert the exact line, 1–160 chars, valid
+UTF-8, a single line, and the fridge/3AM anchor.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
